@@ -15,4 +15,13 @@ export class PlotService{
 
         return results;
     }
+
+    async getById(id : number) : Promise<Plot | null> {
+        const res = await this.repo.findById(id);
+
+        if(res){
+            return res;
+        }
+        return null;
+    }
 }

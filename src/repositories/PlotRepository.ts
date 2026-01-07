@@ -1,7 +1,13 @@
-import { connPool } from "../database/config";
+import { Pool } from "pg";
 import { Plot, PlotCreateRequest } from '../models/Plot'
 
 export class PlotRepository {
+    private plotDbPool : Pool
+
+    constructor(dbPool : Pool){
+        this.plotDbPool = dbPool
+    }
+
     async create( plot: PlotCreateRequest) : Promise<Plot> {
         const sql = `
             INSERT INTO plots (title, flavor_text, status)
@@ -11,7 +17,7 @@ export class PlotRepository {
         console.log("With values:", [plot.title, plot.flavorText, plot.status]);
         
         try {
-            let response = await connPool.query(sql, [plot.title, plot.flavorText, plot.status]);
+            let response = await this.plotDbPool.query(sql, [plot.title, plot.flavorText, plot.status]);
             console.log("Database response:", response.rows[0]);
             return response.rows[0];
         } catch (error) {
@@ -20,12 +26,20 @@ export class PlotRepository {
         }
     }
 
-    // async findById(id : number) : Promise<Plot | null> {
+    async findById(id : number) : Promise<Plot | null> {
+        let sql = `SELECT * FROM plots WHERE id = $1`
 
-    // }
+        const foundPlot = await this.plotDbPool.query(sql, [id]);
+        
+        if(foundPlot.rowCount != null && foundPlot.rowCount > 0){
+            return foundPlot.rows[0];
+        }
+
+        return null;
+    }
 
     async findAll() : Promise<Plot[]>{
-        const res = await connPool.query("SELECT * FROM plots")
+        const res = await this.plotDbPool.query("SELECT * FROM plots")
         return res.rows;
     }
 
