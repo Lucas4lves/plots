@@ -1,4 +1,6 @@
-import express, { json, Request, Response } from 'express'
+import express, {Request, Response } from 'express'
+import cors from 'cors'
+
 import { PlotRepository } from './repositories/PlotRepository'
 import { PlotService } from './services/PlotService'
 import { PlotController } from './controllers/PlotController'
@@ -7,11 +9,11 @@ import { connPool } from './database/config'
 const app = express()
 
 app.use(express.json())
+app.use(cors())
 
 const plotsRepo = new PlotRepository(connPool)
 const plotsService = new PlotService(plotsRepo)
 const controller = new PlotController(plotsService)
-
 
 app.get("/home", ((req : Request, res : Response ) => {
     res.status(200).json({
