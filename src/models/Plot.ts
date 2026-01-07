@@ -1,8 +1,14 @@
+export enum PlotStatus{
+    ToDo = "To Do",
+    InProgress = "In Progress",
+    Blocked = "Blocked"
+}
+
 export interface Plot {
     id: number;
     title: string; 
     flavorText: string;
-    status: string;
+    status: PlotStatus;
     createdAt: Date;
     updatedAt : Date;
 }
@@ -12,3 +18,4 @@ export interface PlotCreateRequest {
     flavorText: string;
     status: string;
 }
+

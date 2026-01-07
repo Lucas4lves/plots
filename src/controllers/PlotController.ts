@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { PlotService } from "../services/PlotService";
-import { Plot, PlotCreateRequest } from "../models/Plot";
+import { PlotCreateRequest } from "../models/Plot";
 
 export class PlotController {
     constructor( private service : PlotService){}
@@ -46,5 +46,27 @@ export class PlotController {
                 message: err instanceof Error ? err.message : String(err)
             })
         }
+    }
+
+    getById = async (req : Request, res : Response) => {
+        const { id } = req.params;
+
+        if(!id){
+            return res.status(400).json({
+                message: "Id must be positive and not null"
+            })
+        }
+
+        const plot = await this.service.getById(parseInt(id));
+
+        if(!plot){
+            return res.status(200).json({
+                message: "Plot could not be found!"
+            })
+        }
+
+        return res.status(200).json({
+            data : plot
+        })
     }
 }
