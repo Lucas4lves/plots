@@ -59,7 +59,14 @@ export class PlotRepository {
         return results.rows[0]
     }
 
-    // async delete(id : number) : Promise<Boolean>{
+    async delete(id : number) : Promise<Boolean>{
+        const sql = `DELETE FROM plots WHERE id=$1 RETURNING *`
+        const deletePlot = await this.plotDbPool.query(sql, [id])
 
-    // }
+        if(deletePlot.rows[0]){
+            return true;
+        }
+
+        return false;
+    }
 }

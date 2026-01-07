@@ -87,4 +87,19 @@ export class PlotController {
         })
 
     }
+
+    delete = async (req : Request, res : Response) =>{
+        const id = req.params.id
+        const deletedPlot = await this.service.deletePlot(parseInt(id));
+
+        console.log(deletedPlot)
+
+        if(deletedPlot){
+            return res.status(204).send();
+        }
+
+        return res.status(500).json({
+            message: "Unable to delete a resource with the id " + id
+        })
+    }
 }

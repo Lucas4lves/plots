@@ -30,4 +30,15 @@ export class PlotService{
 
         return results;
     }
+
+    async deletePlot(id : number) : Promise<Boolean>
+    {
+        const plotToDelete = await this.repo.delete(id);
+
+        if(plotToDelete){
+            return true;
+        }
+
+        return false;
+    }
 }
