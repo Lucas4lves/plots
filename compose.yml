@@ -1,0 +1,23 @@
+services:
+  plots_db:
+    image: postgres:14
+    container_name: plots_db
+    environment:
+      POSTGRES_DB: "plots"
+      POSTGRES_USER: "plots"
+      POSTGRES_PASSWORD: "plots"
+    ports:
+      - "5432:5432"
+    volumes:
+      - plots_data:/var/lib/postgresql/data
+  plots_backend:
+    build: .
+    container_name: plots_backend
+    ports:
+      - "8082:8082"
+    env_file:
+      - "./.env"
+volumes:
+  plots_data:
+    external: true
+    name: plots_data
