@@ -69,4 +69,22 @@ export class PlotController {
             data : plot
         })
     }
+
+    update = async (req: Request, res : Response) => {
+        const id = req.params.id;
+        const updates = req.body;
+
+        const updateRequest = await this.service.update(parseInt(id), updates);
+
+        if(!updateRequest){
+            return res.status(500).json({
+                message: "Could not retrieve any data"
+            })
+        }
+
+        return res.status(200).json({
+            message: "Record updated successfully!"
+        })
+
+    }
 }

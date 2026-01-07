@@ -24,4 +24,10 @@ export class PlotService{
         }
         return null;
     }
+
+    async update(id : number, updates : Partial<Plot>) : Promise<Plot> {
+        const results = await this.repo.update(id, updates);
+
+        return results;
+    }
 }
