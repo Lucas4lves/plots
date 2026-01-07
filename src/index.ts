@@ -22,5 +22,6 @@ app.get("/home", ((req : Request, res : Response ) => {
 app.get("/plots", controller.allPlots)
 app.get("/plots/:id", controller.getById)
 app.post("/plots", controller.create)
+app.post("/plots/:id", controller.update)
 
 app.listen(process.env.APP_PORT, () => console.log("Server running on port", process.env.APP_PORT))

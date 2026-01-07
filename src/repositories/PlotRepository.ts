@@ -1,5 +1,6 @@
 import { Pool } from "pg";
 import { Plot, PlotCreateRequest } from '../models/Plot'
+import { writeUpdateStatetement } from "../utils/updateStatement";
 
 export class PlotRepository {
     private plotDbPool : Pool
@@ -39,13 +40,24 @@ export class PlotRepository {
     }
 
     async findAll() : Promise<Plot[]>{
-        const res = await this.plotDbPool.query("SELECT * FROM plots")
+        const res = await this.plotDbPool.query("SELECT * FROM plots ORDER BY id DESC")
         return res.rows;
     }
 
-    // async update(id : number, updates : Partial<Plot>) : Promise<Plot> {
+    async update(id : number, updates : Partial<Plot>) : Promise<Plot> {
+        const keys = Object.keys(updates)
+        const values = Object.values(updates)
 
-    // }
+        const updateStmt = writeUpdateStatetement(keys)
+
+        const sql = `UPDATE plots SET ${updateStmt}, updated_at = NOW() where id = $${keys.length + 1} RETURNING *`
+
+        console.log(`Running SQL stmt: ${sql}`)
+
+        const results = await this.plotDbPool.query(sql, [...values, id])
+
+        return results.rows[0]
+    }
 
     // async delete(id : number) : Promise<Boolean>{
 
